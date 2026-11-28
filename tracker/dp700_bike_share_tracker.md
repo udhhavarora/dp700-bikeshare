@@ -11,7 +11,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [ ] Test Open-Meteo API call from a notebook (no key needed)
 
 ## Week 1: Bronze and Silver (Lakehouse, Copy, notebooks, Delta)
-- [ ] Create Lakehouse `lh_bronze`, upload CSVs to Files (Lakehouse `Lake01` exists but holds only Microsoft sample data, no Citi Bike CSVs yet)
+- [x] Create Lakehouse `lh_bronze`, upload CSVs to Files (3 CSVs in Files/citibike/2025-02)
 - [ ] Copy activity in a pipeline: Files to Delta table
 - [ ] Notebook: pull weather JSON from Open-Meteo, write Delta table `bronze_weather`
 - [ ] Create Lakehouse `lh_silver`; clean trips (dedupe, types, nulls)
