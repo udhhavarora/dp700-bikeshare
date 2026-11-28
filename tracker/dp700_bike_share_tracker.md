@@ -19,7 +19,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [x] Station dimension as SCD Type 2 (valid_from, valid_to, is_current) (dim_station_scd2; station 7146.04 expired and re-inserted, shown in notebook output)
 - [x] Run OPTIMIZE and VACUUM; note the retention setting (silver_trips: OPTIMIZE v2, 9 files -> 1; VACUUM ran with default 7-day / 168h retention)
 - [x] Add a OneLake shortcut (e.g., from `lh_silver` to `lh_bronze`) (bronze_weather shortcut, passthrough identity, 672 rows)
-- [ ] Checkpoint: pipeline runs end to end without manual steps
+- [x] Checkpoint: pipeline runs end to end without manual steps (pl_bronze_ingest: Copy + nb_bronze_to_silver, succeeded 29 Nov 2026 00:54)
 
 ## Week 2: Gold Warehouse (T-SQL, star schema, security)
 - [x] Create Warehouse `wh_gold` (named `WH01` in practice)
@@ -57,7 +57,9 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 ## Weak topics log
 | Date | Topic | Gap | Fixed? |
 |---|---|---|---|
-|  |  |  |  |
+| 2026-11-29 | Spark capacity (HTTP 430 TooManyRequestsForCapacity) | Two notebook activities or open sessions exhausted trial Spark capacity; fix: one notebook per pipeline step, stop idle sessions, or share a session tag | Yes |
+| 2026-11-29 | Copy activity wildcard path | `*.csv` typed as a literal file name (`^*.csv`, PathNotFound); needs folder path or Wildcard file path option | Yes |
+| 2026-11-29 | Lakehouse table paths in Spark | Cross-lakehouse names fail from a non-schema default lakehouse (REQUIRES_SINGLE_PART_NAMESPACE); use abfss path and `Tables/dbo/<table>` for schema-enabled lakehouses | Yes |
 
 ## Backup before trial ends
 - [ ] Export or commit all notebooks, SQL scripts, KQL queries, and pipeline definitions to GitHub
