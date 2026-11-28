@@ -17,7 +17,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [x] Create Lakehouse `lh_silver`; clean trips (dedupe, types, nulls) (silver_trips, 15 cols, 2,031,257 rows, none dropped)
 - [x] Delta MERGE for upserts (silver_trips v1: 1000 updated, 0 inserted, per DESCRIBE HISTORY)
 - [x] Station dimension as SCD Type 2 (valid_from, valid_to, is_current) (dim_station_scd2; station 7146.04 expired and re-inserted, shown in notebook output)
-- [ ] Run OPTIMIZE and VACUUM; note the retention setting
+- [x] Run OPTIMIZE and VACUUM; note the retention setting (silver_trips: OPTIMIZE v2, 9 files -> 1; VACUUM ran with default 7-day / 168h retention)
 - [ ] Add a OneLake shortcut (e.g., from `lh_silver` to `lh_bronze`)
 - [ ] Checkpoint: pipeline runs end to end without manual steps
 
