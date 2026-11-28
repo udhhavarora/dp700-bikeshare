@@ -5,7 +5,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 
 ## Setup (do first, ~1 hour)
 - [x] Start the Fabric trial (Account manager > Start trial). Note the expiry date: ~16 Jan 2027 (UI showed 49 days left on 28 Nov 2026; confirm exact date)
-- [ ] Create a GitHub repo `dp700-bikeshare` (for notebooks, SQL, pipeline JSON backups)
+- [x] Create a GitHub repo `dp700-bikeshare` (for notebooks, SQL, pipeline JSON backups)
 - [x] Create workspace `ws-dp700-dev` on the trial capacity (named `DP700` in practice)
 - [ ] Download Citi Bike sample CSVs (one or two months to start)
 - [ ] Test Open-Meteo API call from a notebook (no key needed)
