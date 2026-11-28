@@ -6,12 +6,12 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 ## Setup (do first, ~1 hour)
 - [x] Start the Fabric trial (Account manager > Start trial). Note the expiry date: ~16 Jan 2027 (UI showed 49 days left on 28 Nov 2026; confirm exact date)
 - [ ] Create a GitHub repo `dp700-bikeshare` (for notebooks, SQL, pipeline JSON backups)
-- [ ] Create workspace `ws-dp700-dev` on the trial capacity
+- [x] Create workspace `ws-dp700-dev` on the trial capacity (named `DP700` in practice)
 - [ ] Download Citi Bike sample CSVs (one or two months to start)
 - [ ] Test Open-Meteo API call from a notebook (no key needed)
 
 ## Week 1: Bronze and Silver (Lakehouse, Copy, notebooks, Delta)
-- [ ] Create Lakehouse `lh_bronze`, upload CSVs to Files
+- [ ] Create Lakehouse `lh_bronze`, upload CSVs to Files (Lakehouse `Lake01` exists but holds only Microsoft sample data, no Citi Bike CSVs yet)
 - [ ] Copy activity in a pipeline: Files to Delta table
 - [ ] Notebook: pull weather JSON from Open-Meteo, write Delta table `bronze_weather`
 - [ ] Create Lakehouse `lh_silver`; clean trips (dedupe, types, nulls)
@@ -22,7 +22,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [ ] Checkpoint: pipeline runs end to end without manual steps
 
 ## Week 2: Gold Warehouse (T-SQL, star schema, security)
-- [ ] Create Warehouse `wh_gold`
+- [x] Create Warehouse `wh_gold` (named `WH01` in practice)
 - [ ] Load dimStation, dimDate, dimWeather, factTrips (COPY INTO or cross-DB INSERT...SELECT)
 - [ ] Stored procedure for daily load; view for the reporting layer
 - [ ] Security: create test users and workspace roles (Viewer, Contributor)
