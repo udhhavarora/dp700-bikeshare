@@ -1,0 +1,63 @@
+# DP-700 Project Tracker: Bike-Share & Weather Platform
+
+Goal: finish the build and sit DP-700 before 31 Dec 2026.
+Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal > Capacity settings > Trial before you start.
+
+## Setup (do first, ~1 hour)
+- [ ] Start the Fabric trial (Account manager > Start trial). Note the expiry date: ____
+- [ ] Create a GitHub repo `dp700-bikeshare` (for notebooks, SQL, pipeline JSON backups)
+- [ ] Create workspace `ws-dp700-dev` on the trial capacity
+- [ ] Download Citi Bike sample CSVs (one or two months to start)
+- [ ] Test Open-Meteo API call from a notebook (no key needed)
+
+## Week 1: Bronze and Silver (Lakehouse, Copy, notebooks, Delta)
+- [ ] Create Lakehouse `lh_bronze`, upload CSVs to Files
+- [ ] Copy activity in a pipeline: Files to Delta table
+- [ ] Notebook: pull weather JSON from Open-Meteo, write Delta table `bronze_weather`
+- [ ] Create Lakehouse `lh_silver`; clean trips (dedupe, types, nulls)
+- [ ] Delta MERGE for upserts
+- [ ] Station dimension as SCD Type 2 (valid_from, valid_to, is_current)
+- [ ] Run OPTIMIZE and VACUUM; note the retention setting
+- [ ] Add a OneLake shortcut (e.g., from `lh_silver` to `lh_bronze`)
+- [ ] Checkpoint: pipeline runs end to end without manual steps
+
+## Week 2: Gold Warehouse (T-SQL, star schema, security)
+- [ ] Create Warehouse `wh_gold`
+- [ ] Load dimStation, dimDate, dimWeather, factTrips (COPY INTO or cross-DB INSERT...SELECT)
+- [ ] Stored procedure for daily load; view for the reporting layer
+- [ ] Security: create test users and workspace roles (Viewer, Contributor)
+- [ ] OLS: GRANT/DENY on a raw table for an "Analyst" role
+- [ ] CLS: column-level GRANT hiding one column
+- [ ] RLS: CREATE SECURITY POLICY with an inline predicate function (by borough)
+- [ ] Dynamic data masking on one column
+- [ ] Checkpoint: test each role and confirm what it can and can't see
+
+## Week 3: Real-time (Eventstream, Eventhouse, KQL, Activator)
+- [ ] Create Eventhouse `eh_rt` with a KQL database
+- [ ] Eventstream: sample data source to KQL database destination
+- [ ] Second Eventstream destination: Lakehouse (`lh_bronze`)
+- [ ] KQL: update policy from raw table to clean table
+- [ ] KQL: materialized view, station counts per 5 minutes
+- [ ] KQL: anomaly query (stations running empty)
+- [ ] Activator alert on the anomaly
+- [ ] Checkpoint: alert fires on test data
+
+## Week 4: Orchestration, monitoring, CI/CD, review
+- [ ] Data pipeline `pl_daily_master`: Copy, Notebook, Stored Procedure, Dataflow Gen2
+- [ ] Add If Condition, ForEach over month folders, retry settings, failure notification
+- [ ] Set a daily schedule
+- [ ] Monitor hub: find a failed activity and fix it
+- [ ] Capacity Metrics app: find the heaviest item
+- [ ] Workspace monitoring on the Eventhouse
+- [ ] Git integration on `ws-dp700-dev`
+- [ ] Deployment pipeline: dev > test > prod; fix one broken parameter
+- [ ] Full end-to-end run from a clean state
+- [ ] Practice exam; log weak topics below
+
+## Weak topics log
+| Date | Topic | Gap | Fixed? |
+|---|---|---|---|
+|  |  |  |  |
+
+## Backup before trial ends
+- [ ] Export or commit all notebooks, SQL scripts, KQL queries, and pipeline definitions to GitHub
