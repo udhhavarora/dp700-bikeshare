@@ -15,7 +15,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [x] Copy activity in a pipeline: Files to Delta table (pl_bronze_ingest -> bronze_trips, 13 columns, 2,031,257 rows)
 - [x] Notebook: pull weather JSON from Open-Meteo, write Delta table `bronze_weather` (672 rows, lh_bronze)
 - [x] Create Lakehouse `lh_silver`; clean trips (dedupe, types, nulls) (silver_trips, 15 cols, 2,031,257 rows, none dropped)
-- [ ] Delta MERGE for upserts
+- [x] Delta MERGE for upserts (silver_trips v1: 1000 updated, 0 inserted, per DESCRIBE HISTORY)
 - [ ] Station dimension as SCD Type 2 (valid_from, valid_to, is_current)
 - [ ] Run OPTIMIZE and VACUUM; note the retention setting
 - [ ] Add a OneLake shortcut (e.g., from `lh_silver` to `lh_bronze`)
