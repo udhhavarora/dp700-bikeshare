@@ -8,7 +8,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [x] Create a GitHub repo `dp700-bikeshare` (for notebooks, SQL, pipeline JSON backups)
 - [x] Create workspace `ws-dp700-dev` on the trial capacity (named `DP700` in practice)
 - [x] Download Citi Bike sample CSVs (one or two months to start) (Feb 2025, 3 CSVs in ~/citibike-data/extracted)
-- [ ] Test Open-Meteo API call from a notebook (no key needed)
+- [x] Test Open-Meteo API call from a notebook (no key needed) (user confirmed)
 
 ## Week 1: Bronze and Silver (Lakehouse, Copy, notebooks, Delta)
 - [x] Create Lakehouse `lh_bronze`, upload CSVs to Files (3 CSVs in Files/citibike/2025-02)
