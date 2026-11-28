@@ -14,7 +14,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [x] Create Lakehouse `lh_bronze`, upload CSVs to Files (3 CSVs in Files/citibike/2025-02)
 - [x] Copy activity in a pipeline: Files to Delta table (pl_bronze_ingest -> bronze_trips, 13 columns, 2,031,257 rows)
 - [x] Notebook: pull weather JSON from Open-Meteo, write Delta table `bronze_weather` (672 rows, lh_bronze)
-- [ ] Create Lakehouse `lh_silver`; clean trips (dedupe, types, nulls)
+- [x] Create Lakehouse `lh_silver`; clean trips (dedupe, types, nulls) (silver_trips, 15 cols, 2,031,257 rows, none dropped)
 - [ ] Delta MERGE for upserts
 - [ ] Station dimension as SCD Type 2 (valid_from, valid_to, is_current)
 - [ ] Run OPTIMIZE and VACUUM; note the retention setting
