@@ -64,6 +64,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 | 2026-12-01 | RLS and workspace admins | Security policy was enabled on dimStation but a workspace Admin still saw all zones; need to confirm bypass rules for Admin/Member/Contributor vs Viewer | No |
 | 2026-12-01 | Eventstream destination to KQL | Deleting the Transform operator left `kql_raw` with no data stream ("not configured or already deleted"); no table was created. Fix: delete and re-add the Eventhouse destination (direct ingestion), then create the table in its setup step | Yes |
 | 2026-12-01 | KQL update policy schema match | Query output schema must match the target table exactly: `int + int` returned `long` (BadRequest, schema mismatch) so cast with `toint()`; `real(col)` is a literal, not a cast (use `toreal()`) | Yes |
+| 2026-12-01 | Activator email action | Test action failed with `EmptyEmailPropertyForUser`: the email action needs a Mail value on the Entra user profile. Skipped; alert checkpoint left open | No |
 
 ## Backup before trial ends
 - [ ] Export or commit all notebooks, SQL scripts, KQL queries, and pipeline definitions to GitHub
