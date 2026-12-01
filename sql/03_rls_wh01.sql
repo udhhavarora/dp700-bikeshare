@@ -15,3 +15,7 @@ ADD FILTER PREDICATE sec.fn_zone_filter(zone) ON dbo.dimStation
 WITH (STATE = ON);
 
 -- Verified: policy exists and is enabled; workspace Admin still sees all 4 zones (2,240 stations).
+
+-- Dynamic data masking (verified via sys.masked_columns)
+ALTER TABLE dbo.dimStation
+ALTER COLUMN station_name ADD MASKED WITH (FUNCTION = 'partial(2, "XXXX", 0)');

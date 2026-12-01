@@ -29,7 +29,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [ ] OLS: GRANT/DENY on a raw table for an "Analyst" role
 - [ ] CLS: column-level GRANT hiding one column
 - [x] RLS: CREATE SECURITY POLICY with an inline predicate function (by borough)
-- [ ] Dynamic data masking on one column
+- [x] Dynamic data masking on one column
 - [ ] Checkpoint: test each role and confirm what it can and can't see
 
 ## Week 3: Real-time (Eventstream, Eventhouse, KQL, Activator)
