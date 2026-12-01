@@ -23,3 +23,7 @@ ALTER COLUMN station_name ADD MASKED WITH (FUNCTION = 'partial(2, "XXXX", 0)');
 -- CLS (verified via sys.database_permissions: 4 column grants for analyst)
 CREATE ROLE analyst;
 GRANT SELECT ON dbo.dimStation (station_key, station_id, station_name, zone) TO analyst;
+
+-- OLS (verified via sys.database_permissions)
+GRANT SELECT ON dbo.vw_trips_report TO analyst;
+DENY SELECT ON dbo.factTrips TO analyst;

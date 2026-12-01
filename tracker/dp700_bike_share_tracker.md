@@ -26,7 +26,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [x] Load dimStation, dimDate, dimWeather, factTrips (COPY INTO or cross-DB INSERT...SELECT) (WH01: 2240 stations, 28 days, 672 hours, 2,031,257 trips; user-reported counts)
 - [x] Stored procedure for daily load; view for the reporting layer
 - [ ] Security: create test users and workspace roles (Viewer, Contributor)
-- [ ] OLS: GRANT/DENY on a raw table for an "Analyst" role
+- [x] OLS: GRANT/DENY on a raw table for an "Analyst" role
 - [x] CLS: column-level GRANT hiding one column
 - [x] RLS: CREATE SECURITY POLICY with an inline predicate function (by borough)
 - [x] Dynamic data masking on one column
