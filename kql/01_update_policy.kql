@@ -13,3 +13,11 @@
 .alter table bikes_clean policy update @'[{"IsEnabled": true, "Source": "bikes_raw", "Query": "bikes_transform()", "IsTransactional": false}]'
 
 .set-or-append bikes_clean <| bikes_transform()
+
+// Materialized view: 5-minute station averages (verified healthy)
+.create materialized-view with (backfill=true) bikes_5min on table bikes_clean
+{
+    bikes_clean
+    | summarize avg_bikes = avg(No_Bikes), avg_pct_full = avg(PctFull), readings = count()
+        by StationId, Street, bin(IngestedAt, 5m)
+}

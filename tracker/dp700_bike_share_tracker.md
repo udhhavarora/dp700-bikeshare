@@ -37,7 +37,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [x] Eventstream: sample data source to KQL database destination
 - [ ] Second Eventstream destination: Lakehouse (`lh_bronze`)
 - [x] KQL: update policy from raw table to clean table
-- [ ] KQL: materialized view, station counts per 5 minutes
+- [x] KQL: materialized view, station counts per 5 minutes
 - [ ] KQL: anomaly query (stations running empty)
 - [ ] Activator alert on the anomaly
 - [ ] Checkpoint: alert fires on test data
