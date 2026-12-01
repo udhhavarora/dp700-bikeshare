@@ -19,3 +19,7 @@ WITH (STATE = ON);
 -- Dynamic data masking (verified via sys.masked_columns)
 ALTER TABLE dbo.dimStation
 ALTER COLUMN station_name ADD MASKED WITH (FUNCTION = 'partial(2, "XXXX", 0)');
+
+-- CLS (verified via sys.database_permissions: 4 column grants for analyst)
+CREATE ROLE analyst;
+GRANT SELECT ON dbo.dimStation (station_key, station_id, station_name, zone) TO analyst;

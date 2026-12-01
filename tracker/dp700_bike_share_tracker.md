@@ -27,7 +27,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [x] Stored procedure for daily load; view for the reporting layer
 - [ ] Security: create test users and workspace roles (Viewer, Contributor)
 - [ ] OLS: GRANT/DENY on a raw table for an "Analyst" role
-- [ ] CLS: column-level GRANT hiding one column
+- [x] CLS: column-level GRANT hiding one column
 - [x] RLS: CREATE SECURITY POLICY with an inline predicate function (by borough)
 - [x] Dynamic data masking on one column
 - [ ] Checkpoint: test each role and confirm what it can and can't see
