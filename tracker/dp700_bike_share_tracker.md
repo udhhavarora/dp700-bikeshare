@@ -34,7 +34,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 
 ## Week 3: Real-time (Eventstream, Eventhouse, KQL, Activator)
 - [x] Create Eventhouse `eh_rt` with a KQL database
-- [ ] Eventstream: sample data source to KQL database destination
+- [x] Eventstream: sample data source to KQL database destination
 - [ ] Second Eventstream destination: Lakehouse (`lh_bronze`)
 - [ ] KQL: update policy from raw table to clean table
 - [ ] KQL: materialized view, station counts per 5 minutes
@@ -62,6 +62,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 | 2026-11-29 | Lakehouse table paths in Spark | Cross-lakehouse names fail from a non-schema default lakehouse (REQUIRES_SINGLE_PART_NAMESPACE); use abfss path and `Tables/dbo/<table>` for schema-enabled lakehouses | Yes |
 | 2026-12-01 | Fabric Warehouse principals | `CREATE USER ... FROM EXTERNAL PROVIDER` is not supported (Msg 22424); users come from Fabric Manage permissions or workspace roles. Guest Gmail could not sign in to the tenant, so impersonation tests were skipped | No |
 | 2026-12-01 | RLS and workspace admins | Security policy was enabled on dimStation but a workspace Admin still saw all zones; need to confirm bypass rules for Admin/Member/Contributor vs Viewer | No |
+| 2026-12-01 | Eventstream destination to KQL | Deleting the Transform operator left `kql_raw` with no data stream ("not configured or already deleted"); no table was created. Fix: delete and re-add the Eventhouse destination (direct ingestion), then create the table in its setup step | Yes |
 
 ## Backup before trial ends
 - [ ] Export or commit all notebooks, SQL scripts, KQL queries, and pipeline definitions to GitHub
