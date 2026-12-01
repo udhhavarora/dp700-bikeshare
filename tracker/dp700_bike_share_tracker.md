@@ -52,6 +52,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [ ] Git integration on `ws-dp700-dev`
 - [ ] Deployment pipeline: dev > test > prod; fix one broken parameter
 - [ ] Full end-to-end run from a clean state
+- [ ] Semantic model on WH01 (factTrips plus dimensions): relationships, one simple report; note Direct Lake, default model, and where RLS lives
 - [ ] Practice exam; log weak topics below
 
 ## Weak topics log
