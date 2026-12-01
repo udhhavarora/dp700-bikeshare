@@ -21,3 +21,11 @@
     | summarize avg_bikes = avg(No_Bikes), avg_pct_full = avg(PctFull), readings = count()
         by StationId, Street, bin(IngestedAt, 5m)
 }
+
+// Anomaly query: stations at or below 10% full in the last 15 minutes (verified, returns rows)
+bikes_clean
+| where IngestedAt > ago(15m)
+| summarize arg_max(IngestedAt, *) by StationId
+| where PctFull <= 10
+| project StationId, Street, Neighbourhood, No_Bikes, Capacity, PctFull, IngestedAt
+| order by PctFull asc
