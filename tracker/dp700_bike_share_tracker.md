@@ -33,7 +33,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [ ] Checkpoint: test each role and confirm what it can and can't see
 
 ## Week 3: Real-time (Eventstream, Eventhouse, KQL, Activator)
-- [ ] Create Eventhouse `eh_rt` with a KQL database
+- [x] Create Eventhouse `eh_rt` with a KQL database
 - [ ] Eventstream: sample data source to KQL database destination
 - [ ] Second Eventstream destination: Lakehouse (`lh_bronze`)
 - [ ] KQL: update policy from raw table to clean table
