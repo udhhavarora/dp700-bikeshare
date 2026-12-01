@@ -24,7 +24,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 ## Week 2: Gold Warehouse (T-SQL, star schema, security)
 - [x] Create Warehouse `wh_gold` (named `WH01` in practice)
 - [x] Load dimStation, dimDate, dimWeather, factTrips (COPY INTO or cross-DB INSERT...SELECT) (WH01: 2240 stations, 28 days, 672 hours, 2,031,257 trips; user-reported counts)
-- [ ] Stored procedure for daily load; view for the reporting layer
+- [x] Stored procedure for daily load; view for the reporting layer
 - [ ] Security: create test users and workspace roles (Viewer, Contributor)
 - [ ] OLS: GRANT/DENY on a raw table for an "Analyst" role
 - [ ] CLS: column-level GRANT hiding one column
