@@ -28,7 +28,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [ ] Security: create test users and workspace roles (Viewer, Contributor)
 - [ ] OLS: GRANT/DENY on a raw table for an "Analyst" role
 - [ ] CLS: column-level GRANT hiding one column
-- [ ] RLS: CREATE SECURITY POLICY with an inline predicate function (by borough)
+- [x] RLS: CREATE SECURITY POLICY with an inline predicate function (by borough)
 - [ ] Dynamic data masking on one column
 - [ ] Checkpoint: test each role and confirm what it can and can't see
 
@@ -60,6 +60,8 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 | 2026-11-29 | Spark capacity (HTTP 430 TooManyRequestsForCapacity) | Two notebook activities or open sessions exhausted trial Spark capacity; fix: one notebook per pipeline step, stop idle sessions, or share a session tag | Yes |
 | 2026-11-29 | Copy activity wildcard path | `*.csv` typed as a literal file name (`^*.csv`, PathNotFound); needs folder path or Wildcard file path option | Yes |
 | 2026-11-29 | Lakehouse table paths in Spark | Cross-lakehouse names fail from a non-schema default lakehouse (REQUIRES_SINGLE_PART_NAMESPACE); use abfss path and `Tables/dbo/<table>` for schema-enabled lakehouses | Yes |
+| 2026-12-01 | Fabric Warehouse principals | `CREATE USER ... FROM EXTERNAL PROVIDER` is not supported (Msg 22424); users come from Fabric Manage permissions or workspace roles. Guest Gmail could not sign in to the tenant, so impersonation tests were skipped | No |
+| 2026-12-01 | RLS and workspace admins | Security policy was enabled on dimStation but a workspace Admin still saw all zones; need to confirm bypass rules for Admin/Member/Contributor vs Viewer | No |
 
 ## Backup before trial ends
 - [ ] Export or commit all notebooks, SQL scripts, KQL queries, and pipeline definitions to GitHub
