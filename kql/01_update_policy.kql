@@ -1,0 +1,15 @@
+// Run each command separately in the eh_rt KQL editor
+.create table bikes_clean (BikepointID:string, StationId:int, Street:string, Neighbourhood:string, Latitude:real, Longitude:real, No_Bikes:int, No_Empty_Docks:int, Capacity:int, PctFull:real, IngestedAt:datetime)
+
+.create-or-alter function bikes_transform() {
+    bikes_raw
+    | extend StationId = toint(replace_string(BikepointID, "BikePoints_", ""))
+    | extend Capacity = toint(No_Bikes + No_Empty_Docks)
+    | where Capacity > 0
+    | extend PctFull = round(100.0 * No_Bikes / Capacity, 1)
+    | project BikepointID, StationId, Street, Neighbourhood, Latitude, Longitude, No_Bikes, No_Empty_Docks, Capacity, PctFull, IngestedAt = now()
+}
+
+.alter table bikes_clean policy update @'[{"IsEnabled": true, "Source": "bikes_raw", "Query": "bikes_transform()", "IsTransactional": false}]'
+
+.set-or-append bikes_clean <| bikes_transform()
