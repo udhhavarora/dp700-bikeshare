@@ -39,7 +39,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [x] KQL: update policy from raw table to clean table
 - [x] KQL: materialized view, station counts per 5 minutes
 - [x] KQL: anomaly query (stations running empty)
-- [ ] Activator alert on the anomaly
+- [x] Activator alert on the anomaly
 - [ ] Checkpoint: alert fires on test data
 
 ## Week 4: Orchestration, monitoring, CI/CD, review
