@@ -43,7 +43,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [ ] Checkpoint: alert fires on test data
 
 ## Week 4: Orchestration, monitoring, CI/CD, review
-- [ ] Data pipeline `pl_daily_master`: Copy, Notebook, Stored Procedure, Dataflow Gen2
+- [x] Data pipeline `pl_daily_master`: Copy, Notebook, Stored Procedure, Dataflow Gen2
 - [ ] Add If Condition, ForEach over month folders, retry settings, failure notification
 - [ ] Set a daily schedule
 - [ ] Monitor hub: find a failed activity and fix it
