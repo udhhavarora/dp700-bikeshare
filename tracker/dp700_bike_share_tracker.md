@@ -73,4 +73,4 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 | 2026-12-03 | Where to define RLS | Could not say warehouse RLS applies everywhere but causes DirectQuery fallback, while model RLS keeps Direct Lake but is bypassed by SQL access and workspace Contributor+ | No |
 
 ## Backup before trial ends
-- [ ] Export or commit all notebooks, SQL scripts, KQL queries, and pipeline definitions to GitHub
+- [x] Export or commit all notebooks, SQL scripts, KQL queries, and pipeline definitions to GitHub (backup/ folder, scrubbed; act_bikes skipped)
