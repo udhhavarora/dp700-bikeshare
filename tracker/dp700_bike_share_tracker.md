@@ -45,7 +45,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 ## Week 4: Orchestration, monitoring, CI/CD, review
 - [x] Data pipeline `pl_daily_master`: Copy, Notebook, Stored Procedure, Dataflow Gen2
 - [x] Add If Condition, ForEach over month folders, retry settings, failure notification
-- [ ] Set a daily schedule
+- [x] Set a daily schedule
 - [ ] Monitor hub: find a failed activity and fix it
 - [ ] Capacity Metrics app: find the heaviest item
 - [ ] Workspace monitoring on the Eventhouse
