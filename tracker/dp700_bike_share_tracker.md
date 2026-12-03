@@ -52,7 +52,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [x] Git integration on workspace `DP700` (branch fabric-sync, folder fabric/; do not merge to main unscrubbed)
 - [x] Deployment pipeline: dev > test > prod; fix one broken parameter
 - [ ] Full end-to-end run from a clean state
-- [ ] Semantic model on WH01 (factTrips plus dimensions): relationships, one simple report; note Direct Lake, default model, and where RLS lives
+- [x] Semantic model on WH01 (factTrips plus dimensions): relationships, one simple report; note Direct Lake, default model, and where RLS lives
 - [ ] Practice exam; log weak topics below
 
 ## Weak topics log
@@ -68,6 +68,9 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 | 2026-12-01 | Activator email action | Test action failed with `EmptyEmailPropertyForUser`: the email action needs a Mail value on the Entra user profile. Skipped; alert checkpoint left open | No |
 | 2026-12-03 | Monitor hub failed activity | Deliberate bad path in `gm_month_folders` failed with `PathNotFound` (path does not exist); read via Output of the failed activity. Also `notify_failure` only fires on `df_weather_enrich` failure, not earlier steps | Yes |
 | 2026-12-03 | Deployment pipeline | Deploy needed existing empty workspaces for Test/Prod (dropdown lists only existing ones); Monitoring items not deployable; notebook default-lakehouse rule is From (dev lh_silver) to To (test lh_silver) | Yes |
+| 2026-12-03 | Direct Lake and RLS | Knew rows are hidden but not that Direct Lake on the SQL endpoint falls back to DirectQuery for tables with RLS (warning icon seen in model) | No |
+| 2026-12-03 | Default vs custom semantic model | Could not explain the default model (auto-generated, little control) versus a custom model (chosen tables, relationships, measures, roles) | No |
+| 2026-12-03 | Where to define RLS | Could not say warehouse RLS applies everywhere but causes DirectQuery fallback, while model RLS keeps Direct Lake but is bypassed by SQL access and workspace Contributor+ | No |
 
 ## Backup before trial ends
 - [ ] Export or commit all notebooks, SQL scripts, KQL queries, and pipeline definitions to GitHub
