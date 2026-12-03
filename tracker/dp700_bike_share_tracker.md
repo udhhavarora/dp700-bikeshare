@@ -50,7 +50,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [x] Capacity Metrics app: find the heaviest item (eh_rt Eventhouse, ~81% of CU; streaming left running)
 - [x] Workspace monitoring on the Eventhouse
 - [x] Git integration on workspace `DP700` (branch fabric-sync, folder fabric/; do not merge to main unscrubbed)
-- [ ] Deployment pipeline: dev > test > prod; fix one broken parameter
+- [x] Deployment pipeline: dev > test > prod; fix one broken parameter
 - [ ] Full end-to-end run from a clean state
 - [ ] Semantic model on WH01 (factTrips plus dimensions): relationships, one simple report; note Direct Lake, default model, and where RLS lives
 - [ ] Practice exam; log weak topics below
@@ -67,6 +67,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 | 2026-12-01 | KQL update policy schema match | Query output schema must match the target table exactly: `int + int` returned `long` (BadRequest, schema mismatch) so cast with `toint()`; `real(col)` is a literal, not a cast (use `toreal()`) | Yes |
 | 2026-12-01 | Activator email action | Test action failed with `EmptyEmailPropertyForUser`: the email action needs a Mail value on the Entra user profile. Skipped; alert checkpoint left open | No |
 | 2026-12-03 | Monitor hub failed activity | Deliberate bad path in `gm_month_folders` failed with `PathNotFound` (path does not exist); read via Output of the failed activity. Also `notify_failure` only fires on `df_weather_enrich` failure, not earlier steps | Yes |
+| 2026-12-03 | Deployment pipeline | Deploy needed existing empty workspaces for Test/Prod (dropdown lists only existing ones); Monitoring items not deployable; notebook default-lakehouse rule is From (dev lh_silver) to To (test lh_silver) | Yes |
 
 ## Backup before trial ends
 - [ ] Export or commit all notebooks, SQL scripts, KQL queries, and pipeline definitions to GitHub
