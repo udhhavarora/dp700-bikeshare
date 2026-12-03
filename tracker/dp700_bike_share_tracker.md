@@ -49,7 +49,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [x] Monitor hub: find a failed activity and fix it
 - [x] Capacity Metrics app: find the heaviest item (eh_rt Eventhouse, ~81% of CU; streaming left running)
 - [x] Workspace monitoring on the Eventhouse
-- [ ] Git integration on `ws-dp700-dev`
+- [x] Git integration on workspace `DP700` (branch fabric-sync, folder fabric/; do not merge to main unscrubbed)
 - [ ] Deployment pipeline: dev > test > prod; fix one broken parameter
 - [ ] Full end-to-end run from a clean state
 - [ ] Semantic model on WH01 (factTrips plus dimensions): relationships, one simple report; note Direct Lake, default model, and where RLS lives
