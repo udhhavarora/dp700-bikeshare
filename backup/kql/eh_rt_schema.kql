@@ -1,0 +1,22 @@
+// KQL script
+// Use management commands in this script to configure your database items, such as tables, functions, materialized views, and more.
+
+
+.create-merge table bikes_raw (BikepointID:string, Street:string, Neighbourhood:string, Latitude:real, Longitude:real, No_Bikes:int, No_Empty_Docks:int) 
+.create-or-alter table bikes_raw ingestion json mapping 'bikes_raw_mapping'
+```
+[{"Properties":{"Path":"$['BikepointID']"},"column":"BikepointID","datatype":""},{"Properties":{"Path":"$['Street']"},"column":"Street","datatype":""},{"Properties":{"Path":"$['Neighbourhood']"},"column":"Neighbourhood","datatype":""},{"Properties":{"Path":"$['Latitude']"},"column":"Latitude","datatype":""},{"Properties":{"Path":"$['Longitude']"},"column":"Longitude","datatype":""},{"Properties":{"Path":"$['No_Bikes']"},"column":"No_Bikes","datatype":""},{"Properties":{"Path":"$['No_Empty_Docks']"},"column":"No_Empty_Docks","datatype":""}]
+```
+.create-merge table bikes_clean (BikepointID:string, StationId:int, Street:string, Neighbourhood:string, Latitude:real, Longitude:real, No_Bikes:int, No_Empty_Docks:int, Capacity:int, PctFull:real, IngestedAt:datetime) 
+.create-or-alter function with (skipvalidation = "true") bikes_transform() {
+    bikes_raw
+    | extend StationId = toint(replace_string(BikepointID, "BikePoints_", ""))
+    | extend Capacity = toint(No_Bikes + No_Empty_Docks)
+    | where Capacity > 0
+    | extend PctFull = round(100.0 * No_Bikes / Capacity, 1)
+    | project BikepointID, StationId, Street, Neighbourhood, Latitude, Longitude, No_Bikes, No_Empty_Docks, Capacity, PctFull, IngestedAt = now()
+}
+.create-or-alter materialized-view  bikes_5min on table bikes_clean { bikes_clean
+    | summarize avg_bikes = avg(No_Bikes), avg_pct_full = avg(PctFull), readings = count()
+        by StationId, Street, bin(IngestedAt, 5m) }
+.alter table bikes_clean policy update "[{\"IsEnabled\":true,\"Source\":\"bikes_raw\",\"Query\":\"bikes_transform()\",\"IsTransactional\":false,\"PropagateIngestionProperties\":false,\"ManagedIdentity\":null}]"
