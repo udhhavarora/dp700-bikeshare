@@ -48,7 +48,7 @@ Trial note: the Fabric trial lasts 60 days. Check the end date in Admin portal >
 - [x] Set a daily schedule
 - [x] Monitor hub: find a failed activity and fix it
 - [x] Capacity Metrics app: find the heaviest item (eh_rt Eventhouse, ~81% of CU; streaming left running)
-- [ ] Workspace monitoring on the Eventhouse
+- [x] Workspace monitoring on the Eventhouse
 - [ ] Git integration on `ws-dp700-dev`
 - [ ] Deployment pipeline: dev > test > prod; fix one broken parameter
 - [ ] Full end-to-end run from a clean state
