@@ -1,0 +1,9 @@
+expression DatabaseQuery =
+		let
+		    database = Sql.Database("<SQL-ENDPOINT>", "<GUID>")
+		in
+		    database
+	lineageTag: <GUID>
+
+	annotation PBI_IncludeFutureArtifacts = False
+

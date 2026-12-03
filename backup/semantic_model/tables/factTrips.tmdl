@@ -1,0 +1,121 @@
+table factTrips
+	lineageTag: <GUID>
+	sourceLineageTag: [dbo].[factTrips]
+
+	column ride_id
+		dataType: string
+		sourceProviderType: varchar(32)
+		lineageTag: <GUID>
+		sourceLineageTag: ride_id
+		summarizeBy: none
+		sourceColumn: ride_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column rideable_type
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: <GUID>
+		sourceLineageTag: rideable_type
+		summarizeBy: none
+		sourceColumn: rideable_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column member_casual
+		dataType: string
+		sourceProviderType: varchar(10)
+		lineageTag: <GUID>
+		sourceLineageTag: member_casual
+		summarizeBy: none
+		sourceColumn: member_casual
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: <GUID>
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column weather_key
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: <GUID>
+		sourceLineageTag: weather_key
+		summarizeBy: none
+		sourceColumn: weather_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_station_key
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: <GUID>
+		sourceLineageTag: start_station_key
+		summarizeBy: none
+		sourceColumn: start_station_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_station_key
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: <GUID>
+		sourceLineageTag: end_station_key
+		summarizeBy: sum
+		sourceColumn: end_station_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column started_at
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: <GUID>
+		sourceLineageTag: started_at
+		summarizeBy: none
+		sourceColumn: started_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column ended_at
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: <GUID>
+		sourceLineageTag: ended_at
+		summarizeBy: none
+		sourceColumn: ended_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_minutes
+		dataType: double
+		sourceProviderType: float
+		lineageTag: <GUID>
+		sourceLineageTag: trip_minutes
+		summarizeBy: sum
+		sourceColumn: trip_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition factTrips = entity
+		mode: directLake
+		source
+			entityName: factTrips
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

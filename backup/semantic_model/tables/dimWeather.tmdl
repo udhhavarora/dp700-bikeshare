@@ -1,0 +1,59 @@
+table dimWeather
+	lineageTag: <GUID>
+	sourceLineageTag: [dbo].[dimWeather]
+
+	column weather_key
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: <GUID>
+		sourceLineageTag: weather_key
+		summarizeBy: none
+		sourceColumn: weather_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour_ts
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: <GUID>
+		sourceLineageTag: hour_ts
+		summarizeBy: none
+		sourceColumn: hour_ts
+
+		annotation SummarizationSetBy = Automatic
+
+	column temp_c
+		dataType: double
+		sourceProviderType: float
+		lineageTag: <GUID>
+		sourceLineageTag: temp_c
+		summarizeBy: none
+		sourceColumn: temp_c
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column precip_mm
+		dataType: double
+		sourceProviderType: float
+		lineageTag: <GUID>
+		sourceLineageTag: precip_mm
+		summarizeBy: none
+		sourceColumn: precip_mm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dimWeather = entity
+		mode: directLake
+		source
+			entityName: dimWeather
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

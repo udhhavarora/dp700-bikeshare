@@ -1,0 +1,12 @@
+relationship <GUID>
+	fromColumn: factTrips.date_key
+	toColumn: dimDate.date_key
+
+relationship <GUID>
+	fromColumn: factTrips.weather_key
+	toColumn: dimWeather.weather_key
+
+relationship <GUID>
+	fromColumn: factTrips.start_station_key
+	toColumn: dimStation.station_key
+
